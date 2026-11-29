@@ -1,0 +1,125 @@
+/* LaunchScope: a deep-slate board with a cyan signal accent and amber watchlist marks.
+   System type only, tabular numerals for the money columns, no webfonts, no network. */
+:root {
+  --bg: #0a0f1c;
+  --panel: #101828;
+  --panel-2: #0d1524;
+  --line: #1e2c47;
+  --ink: #e6edf7;
+  --dim: #8fa3c0;
+  --faint: #5b6f8f;
+  --cyan: #2dd4ee;
+  --cyan-deep: #0e7490;
+  --amber: #f5b544;
+  --green: #3ecf8e;
+  --red: #f26d6d;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.num, td.num, .stat b, .chip b { font-variant-numeric: tabular-nums; }
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+h2 { font-size: 19px; margin-bottom: 6px; }
+h3 { font-size: 15px; margin: 18px 0 8px; color: var(--dim); text-transform: uppercase; letter-spacing: .08em; }
+
+.masthead {
+  display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; justify-content: space-between;
+  padding: 26px 28px 18px;
+  background: linear-gradient(135deg, #0d1830 0%, #0a0f1c 60%);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; gap: 14px; align-items: flex-start; max-width: 640px; }
+.brand-mark {
+  width: 38px; height: 38px; flex: none; border-radius: 50%;
+  border: 2px solid var(--cyan); position: relative; margin-top: 4px;
+  background: radial-gradient(circle at 50% 50%, var(--cyan) 0 3px, transparent 4px);
+}
+.brand-mark::after {
+  content: ""; position: absolute; inset: 7px; border-radius: 50%;
+  border: 1px solid var(--cyan-deep); border-top-color: var(--cyan);
+  transform: rotate(35deg);
+}
+h1 { font-size: 30px; letter-spacing: .01em; }
+.tagline { margin: 4px 0 0; color: var(--dim); max-width: 560px; }
+.mast-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 8px 14px; min-width: 108px;
+}
+.stat b { display: block; font-size: 19px; color: var(--cyan); }
+.stat span { color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: .07em; }
+
+.model-strip {
+  padding: 12px 28px; border-bottom: 1px solid var(--line); background: var(--panel-2);
+  color: var(--dim); font-size: 13.5px;
+}
+.model-strip b { color: var(--ink); }
+.model-strip .formula { color: var(--cyan); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+
+main { padding: 20px 28px 8px; display: block; }
+.board-panel, .trading-panel, .method-panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 18px; margin-bottom: 18px;
+}
+.sub { color: var(--dim); margin: 0 0 10px; max-width: 860px; }
+.hint { color: var(--faint); font-size: 13px; margin: 10px 0 0; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 12px; }
+.ctl { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--faint); text-transform: uppercase; letter-spacing: .06em; }
+.ctl.grow { flex: 1 1 200px; }
+.ctl input[type="search"], .ctl select {
+  background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 7px; padding: 8px 10px; font-size: 14px; text-transform: none; letter-spacing: 0;
+}
+.ctl.check { flex-direction: row; align-items: center; gap: 7px; padding-bottom: 9px; text-transform: none; font-size: 14px; color: var(--dim); letter-spacing: 0; }
+.ctl.check input { accent-color: var(--amber); width: 16px; height: 16px; }
+.count { margin-left: auto; color: var(--dim); font-size: 13px; padding-bottom: 9px; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { text-align: left; color: var(--faint); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 7px 10px; border-bottom: 1px solid #16223a; white-space: nowrap; }
+th.num, td.num { text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #14213c; }
+tbody tr.selected { background: #14304a; }
+tr.static { cursor: default; }
+tr.static:hover { background: transparent; }
+.pname { font-weight: 600; }
+.slug { color: var(--faint); font-size: 12px; }
+.watch {
+  display: inline-block; margin-left: 7px; padding: 0 6px; border-radius: 20px;
+  border: 1px solid var(--amber); color: var(--amber); font-size: 11px; font-weight: 700; letter-spacing: .04em;
+}
+.up { color: var(--green); } .down { color: var(--red); } .flat { color: var(--faint); }
+.implied { color: var(--cyan); font-weight: 700; }
+
+.detail {
+  background: var(--panel); border: 1px solid var(--cyan-deep); border-radius: var(--radius);
+  padding: 18px; margin-bottom: 18px;
+}
+.detail h2 { font-size: 22px; }
+.detail .meta { color: var(--dim); margin: 2px 0 12px; }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.detail h4 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .07em; color: var(--faint); }
+.kv { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px dashed #1b2a47; font-size: 14px; }
+.kv span { color: var(--dim); } .kv b { font-variant-numeric: tabular-nums; }
+ol.plan { margin: 0; padding-left: 20px; }
+ol.plan li { margin-bottom: 9px; font-size: 14px; }
+.close-btn {
+  float: right; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 7px; padding: 5px 12px; cursor: pointer; font-size: 13px;
+}
+.method-panel p { color: var(--dim); max-width: 900px; }
+.method-panel code { color: var(--cyan); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+footer { padding: 6px 28px 26px; color: var(--faint); font-size: 13px; }
+@media (max-width: 760px) {
+  .masthead, main { padding-left: 14px; padding-right: 14px; }
+  .model-strip { padding-left: 14px; padding-right: 14px; }
+  h1 { font-size: 24px; }
+}

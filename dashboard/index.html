@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaunchScope — token launch radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"></div>
+    <div>
+      <h1>LaunchScope</h1>
+      <p class="tagline">A token launch radar: protocols that still record no token, priced the way the market prices their neighbours, ranked by implied value.</p>
+    </div>
+  </div>
+  <div class="mast-stats" id="mast-stats"></div>
+</header>
+
+<section class="model-strip" id="model-strip"></section>
+
+<main>
+  <aside class="detail" id="detail" hidden></aside>
+
+  <section class="board-panel">
+    <div class="controls" role="search">
+      <label class="ctl grow">Search
+        <input id="f-q" type="search" placeholder="Protocol name or slug">
+      </label>
+      <label class="ctl">Category
+        <select id="f-cat"></select>
+      </label>
+      <label class="ctl">Chain
+        <select id="f-chain"></select>
+      </label>
+      <label class="ctl">Sort by
+        <select id="f-sort">
+          <option value="implied">Implied value</option>
+          <option value="tvl">TVL</option>
+          <option value="growth">7d growth</option>
+          <option value="age">Track record</option>
+          <option value="multiple">Peer multiple</option>
+        </select>
+      </label>
+      <label class="ctl check">
+        <input id="f-watch" type="checkbox"> Watchlist only
+      </label>
+      <span class="count" id="row-count"></span>
+    </div>
+    <div class="table-wrap">
+      <table id="board">
+        <thead>
+          <tr>
+            <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+            <th class="num">TVL</th><th class="num">7d</th><th class="num">Tracked</th>
+            <th class="num">Peer ×</th><th class="num">Implied value</th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+    <p class="hint">Select any row for its pricing breakdown and farm plan. “Tracked” is how long DefiLlama has followed the protocol while its record still shows no token.</p>
+  </section>
+
+  <section class="trading-panel">
+    <h2>Already trading — kept off the board</h2>
+    <p class="sub">These protocols' tokens already trade, so the radar does not rank them; it reads them. Their market caps are the raw material of the peer multiples above.</p>
+    <div class="table-wrap">
+      <table id="trading">
+        <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Cap / TVL</th></tr></thead>
+        <tbody id="trading-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="method-panel">
+    <h2>How the pricing works</h2>
+    <div id="method"></div>
+    <h3>Peer multiples by category</h3>
+    <div class="table-wrap">
+      <table id="multiples">
+        <thead><tr><th>Category</th><th class="num">Live peers measured</th><th class="num">Median cap / TVL</th><th class="num">Multiple applied</th></tr></thead>
+        <tbody id="multiples-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
